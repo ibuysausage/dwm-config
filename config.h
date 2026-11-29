@@ -14,14 +14,14 @@ static const char col_gray2[] = "#444444";
 static const char col_gray3[] = "#bbbbbb";
 static const char col_gray4[] = "#eeeeee";
 static const char col_cyan[] = "#005577";
+static const char mauve[] = "#cba6f7";
 static const char bg[] = "#1e1e2e";
-static const char fg[] = "#cba6f7";
 static const char border[] = "#313244";
 static const char text[] = "#11111b";
 static const char *colors[][3] = {
     /*               fg         bg         border   */
-    [SchemeNorm] = {fg, bg, border},
-    [SchemeSel] = {text, fg, fg},
+    [SchemeNorm] = {mauve, bg, border},
+    [SchemeSel] = {text, mauve, mauve},
 };
 
 /* tagging */
