@@ -1,0 +1,13 @@
+diff --color -up a/dwm.c b/dwm.c
+--- a/dwm.c	2026-01-30 05:19:28.660280483 -0500
++++ b/dwm.c	2026-11-29 11:57:54.450566314 -0500
+@@ -1587,6 +1587,9 @@ setup(void)
+ 	scheme = ecalloc(LENGTH(colors), sizeof(Clr *));
+ 	for (i = 0; i < LENGTH(colors); i++)
+ 		scheme[i] = drw_scm_create(drw, colors[i], 3);
++	/* opaque alpha on border pixels so picom doesn't treat them as transparent on depth-32 windows */
++	for (i = 0; i < LENGTH(colors); i++)
++		scheme[i][ColBorder].pixel |= 0xff000000;
+ 	/* init bars */
+ 	updatebars();
+ 	updatestatus();
