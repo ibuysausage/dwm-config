@@ -1806,6 +1806,9 @@ void setup(void) {
   scheme[LENGTH(colors)] = drw_scm_create(drw, colors[0], 3);
   for (i = 0; i < LENGTH(colors); i++)
     scheme[i] = drw_scm_create(drw, colors[i], 3);
+  /* opaque alpha on border pixels so picom doesn't treat them as transparent on depth-32 windows */
+  for (i = 0; i < LENGTH(colors); i++)
+    scheme[i][ColBorder].pixel |= 0xff000000;
   /* init bars */
   updatebars();
   updatestatus();
